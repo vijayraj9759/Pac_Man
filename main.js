@@ -1,20 +1,19 @@
 const geometry = require("./geometry.js");
 const sketch = require("./sketch.js");
 
-
-function loop() {
+function loop(world) {
 
   while (sketch.running()) {
-    sketch.update();
-    sketch.draw();
+    sketch.update(world);
+    sketch.draw(world);
   }
 
 }
 
 function main() {
 
-  sketch.setup();
-  loop();
+  const world = sketch.setup();
+  loop(world);
   sketch.teardown();
 
 }
