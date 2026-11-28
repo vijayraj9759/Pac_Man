@@ -1,5 +1,55 @@
 const r = require("raylib");
 
+const randomNumberBetween = function (min, max) {
+  return Math.floor(Math.random() * max + min);
+};
+
+const findNextObstacle = function (grid, currObstacle) {
+  const up = 1;
+  const right = 2;
+  const down = 3;
+  const left = 4;
+
+  const direction = randomNumberBetween(1, 4);
+  const position = { x: -1, y: -1 };
+
+  switch (direction) {
+    case up:
+      position.x = Math.max(0, currObstacle.x - 1);
+      position.y = currObstacle.y;
+      break;
+
+    case right:
+      position.x = currObstacle.x
+      position.y = Math.min(grid[0].length - 1, currObstacle.y + 1);
+      break;
+
+    case down:
+      position.x = Math.min(currObstacle.x + 1, grid.length - 1);
+      position.y = currObstacle.y;
+      break;
+
+    case left:
+      position.x = currObstacle.x;
+      position.y = Math.max(0, currObstacle.y - 1);
+      break;
+  }
+
+  return position;
+}
+
+const addObstacles = function (grid, currPosition, noOfObstacles) {
+  let obstacleToAdd = currPosition;
+
+  for (let i = 0; i <= noOfObstacles; i++) {
+    grid[obstacleToAdd.x][obstacleToAdd.y].isObstacle = true;
+
+    obstacleToAdd = findNextObstacle(grid, obstacleToAdd);
+  }
+
+  return grid;
+}
+
 const createGround = function () {
   const grid = [];
 
@@ -7,12 +57,19 @@ const createGround = function () {
     const row = [];
     for (let j = 0; j < 10; j++) {
       const cell = {
-        isObstacle: Math.random() < 0.2,
+        isObstacle: false,
       }
       row.push(cell);
     }
 
     grid.push(row);
+  }
+
+  const randomPoints = [{ x: 0, y: 0 }, { x: 5, y: 5 }, { x: 8, y: 1 }, { x: 9, y: 9 }, { x: 3, y: 6 }, { x: 2, y: 9 }];
+
+  for (const point of randomPoints) {
+    const noOfObstacles = randomNumberBetween(1, 8);
+    addObstacles(grid, point, noOfObstacles);
   }
 
   return { grid };
