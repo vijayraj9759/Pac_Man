@@ -1,6 +1,6 @@
 const r = require("raylib");
 const { createGround, drawGround } = require("./ground");
-const { createPlayer, drawPlayer } = require("./player");
+const { createPlayer, drawPlayer, updatePlayer } = require("./player");
 
 function setup() {
   const WIDTH = 500;
@@ -26,7 +26,7 @@ function setup() {
 
   const ground = createGround();
 
-  const player = createPlayer(ground.grid, colorPalatte);
+  const player = createPlayer(ground.grid, colorPalatte, startingPosition, cellSize);
 
   const world = {
     screen,
@@ -39,8 +39,8 @@ function setup() {
   return world;
 }
 
-function update() {
-
+function update({ player, cellSize }) {
+  updatePlayer(player, cellSize);
 }
 
 function draw({ ground, startingPosition, cellSize, player }) {
@@ -48,7 +48,7 @@ function draw({ ground, startingPosition, cellSize, player }) {
   r.ClearBackground(r.WHITE);
 
   drawGround(ground, startingPosition, cellSize);
-  drawPlayer(player, startingPosition, cellSize);
+  drawPlayer(player);
 
   r.EndDrawing();
 

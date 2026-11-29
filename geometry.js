@@ -4,7 +4,7 @@ const randomNumberBetween = function (min, max) {
   return Math.floor(Math.random() * (max - min + 1) + min);
 };
 
-const calculatePosition = function (i, j, startingPosition, cellSize) {
+const calculateActualPosition = function (i, j, startingPosition, cellSize) {
   return {
     x: j * cellSize + startingPosition.x,
     y: i * cellSize + startingPosition.y
@@ -92,11 +92,20 @@ const shortestPath = function (grid, source, destination) {
   return shortestPath;
 }
 
+const calculateCellPosition = function (actualPosition, cellSize) {
+  const { x, y } = actualPosition;
+  const row = Math.floor(y / cellSize);
+  const col = Math.floor(x / cellSize);
+
+  return { row, col };
+}
+
 module.exports = {
   randomNumberBetween,
   calculateFindingState,
   findNeighbours,
   shortestPath,
   initializePath,
-  calculatePosition
+  calculateActualPosition,
+  calculateCellPosition,
 }

@@ -1,5 +1,5 @@
 const r = require("raylib");
-const { randomNumberBetween, calculatePosition } = require("./geometry");
+const { randomNumberBetween, calculateActualPosition } = require("./geometry");
 const { addObstacles, getObstaclesPositions } = require("./obstacles");
 
 
@@ -48,7 +48,7 @@ const drawGround = function (ground, startingPosition, cellSize) {
 
   for (let i = 0; i < grid.length; i++) {
     for (let j = 0; j < grid[0].length; j++) {
-      const position = calculatePosition(i, j, startingPosition, cellSize);
+      const position = calculateActualPosition(i, j, startingPosition, cellSize);
       const color = grid[i][j].isObstacle ? r.RED : r.GRAY;
 
       drawCell(position, cellSize, color);
