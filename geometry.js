@@ -1,8 +1,15 @@
 const { isEqual } = require("../../../diwali_breaks/deep_equality/function.js");
 
 const randomNumberBetween = function (min, max) {
-  return Math.floor(Math.random() * max + min);
+  return Math.floor(Math.random() * (max - min + 1) + min);
 };
+
+const calculatePosition = function (i, j, startingPosition, cellSize) {
+  return {
+    x: j * cellSize + startingPosition.x,
+    y: i * cellSize + startingPosition.y
+  }
+}
 
 const findNeighbours = function (point, grid) {
   const topRow = Math.max(0, point.x - 1);
@@ -28,12 +35,13 @@ const calculateFindingState = function (pathFindingState, grid, destination) {
     return pathFindingState;
   }
 
+  const distanceBtwCells = 1;
   const neighbours = findNeighbours(currentCell, grid);
-  const distance = path[currentCell.x][currentCell.y].distance + 1;
+  const distanceFromSrc = path[currentCell.x][currentCell.y].distance + distanceBtwCells;
 
   for (const neighbour of neighbours) {
-    if (path[neighbour.x][neighbour.y].distance > distance) {
-      path[neighbour.x][neighbour.y].distance = distance;
+    if (path[neighbour.x][neighbour.y].distance > distanceFromSrc) {
+      path[neighbour.x][neighbour.y].distance = distanceFromSrc;
       path[neighbour.x][neighbour.y].previousCell = currentCell;
 
       cellsToVisit.push(neighbour);
@@ -88,5 +96,7 @@ module.exports = {
   randomNumberBetween,
   calculateFindingState,
   findNeighbours,
-  shortestPath, initializePath
+  shortestPath,
+  initializePath,
+  calculatePosition
 }

@@ -1,11 +1,13 @@
 const r = require("raylib");
-const { createGround } = require("./ground");
+const { createGround, drawGround } = require("./ground");
+const { createPlayer, drawPlayer } = require("./player");
 
 function setup() {
   const WIDTH = 500;
   const HEIGHT = 500;
   const FPS = 60;
 
+  r.SetTraceLogLevel(r.LOG_NONE);
   r.InitWindow(WIDTH, HEIGHT, "Hunter Assassin");
   r.SetTargetFPS(FPS);
 
@@ -15,17 +17,23 @@ function setup() {
     fps: FPS
   }
 
-  const ground = createGround();
+  const colorPalatte = {
+    player: r.YELLOW,
+  }
+
   const startingPosition = { x: 0, y: 0 };
   const cellSize = 50;
 
-  console.log(ground.grid);
+  const ground = createGround();
+
+  const player = createPlayer(ground.grid, colorPalatte);
 
   const world = {
     screen,
     ground,
     startingPosition,
-    cellSize
+    cellSize,
+    player
   }
 
   return world;
@@ -35,35 +43,12 @@ function update() {
 
 }
 
-const calculatePosition = function (i, j, startingPosition, cellSize) {
-  return {
-    x: j * cellSize + startingPosition.x,
-    y: i * cellSize + startingPosition.y
-  }
-}
-
-const drawCell = function (position, size, color) {
-  r.DrawRectangle(position.x, position.y, size, size, color);
-}
-
-const drawGround = function (ground, startingPosition, cellSize) {
-  const { grid } = ground;
-
-  for (let i = 0; i < grid.length; i++) {
-    for (let j = 0; j < grid[0].length; j++) {
-      const position = calculatePosition(i, j, startingPosition, cellSize);
-      const color = grid[i][j].isObstacle ? r.RED : r.GRAY;
-
-      drawCell(position, cellSize, color);
-    }
-  }
-}
-
-function draw({ ground, startingPosition, cellSize }) {
+function draw({ ground, startingPosition, cellSize, player }) {
   r.BeginDrawing();
   r.ClearBackground(r.WHITE);
 
   drawGround(ground, startingPosition, cellSize);
+  drawPlayer(player, startingPosition, cellSize);
 
   r.EndDrawing();
 
