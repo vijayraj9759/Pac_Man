@@ -19,6 +19,8 @@ function setup() {
   const startingPosition = { x: 0, y: 0 };
   const cellSize = 50;
 
+  console.log(ground.grid);
+
   const world = {
     screen,
     ground,
