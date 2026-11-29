@@ -98,16 +98,16 @@ const testingAlgorithm = function () {
   testShortestPathAlgorithm(
     "function should return the shortest Path between source and destination",
     [
-      { x: 0, y: 2 },
+      { row: 0, col: 2 },
     ],
-    [grid, { x: 0, y: 1 }, { x: 0, y: 2 }]
+    [grid, { row: 0, col: 1 }, { row: 0, col: 2 }]
   );
   testShortestPathAlgorithm(
     "function should return the empty array when source and destination is same.",
     [
-      { x: 0, y: 2 },
+      { row: 0, col: 2 },
     ],
-    [grid, { x: 0, y: 1 }, { x: 0, y: 2 }]
+    [grid, { row: 0, col: 1 }, { row: 0, col: 2 }]
   );
 }
 
@@ -117,7 +117,7 @@ const testingIntializePath = function () {
   testInitializePathFunction(
     "function should return the path array with default values",
     expectedResultOfInitializePath,
-    [grid, { x: 0, y: 1 }, { x: 0, y: 2 }]
+    [grid, { row: 0, col: 1 }, { row: 0, col: 2 }]
   );
 }
 
@@ -127,18 +127,18 @@ const testingFindNeighbours = function () {
   testFindingNeighboursFunction(
     "function should return the neighbours of the given point",
     [
-      { x: 0, y: 1 },
-      { x: 2, y: 1 },
-      { x: 1, y: 2 },
+      { row: 0, col: 1 },
+      { row: 2, col: 1 },
+      { row: 1, col: 2 },
     ],
-    [grid, { x: 1, y: 1 }]
+    [grid, { row: 1, col: 1 }]
   );
   testFindingNeighboursFunction(
     "function should return the neighbours of the given point when the point is on the edge",
     [
-      { x: 0, y: 1 },
+      { row: 0, col: 1 },
     ],
-    [grid, { x: 0, y: 0 }]
+    [grid, { row: 0, col: 0 }]
   );
 }
 

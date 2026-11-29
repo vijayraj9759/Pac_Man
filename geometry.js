@@ -12,17 +12,17 @@ const calculateActualPosition = function (i, j, startingPosition, cellSize) {
 }
 
 const findNeighbours = function (point, grid) {
-  const topRow = Math.max(0, point.x - 1);
-  const bottomRow = Math.min(point.x + 1, grid.length - 1);
+  const topRow = Math.max(0, point.row - 1);
+  const bottomRow = Math.min(point.row + 1, grid.length - 1);
 
-  const leftColumn = Math.max(0, point.y - 1);
-  const rightColumn = Math.min(grid[0].length - 1, point.y + 1);
+  const leftColumn = Math.max(0, point.col - 1);
+  const rightColumn = Math.min(grid[0].length - 1, point.col + 1);
 
   const neighbours = [];
-  if (!grid[topRow][point.y].isObstacle) { neighbours.push({ x: topRow, y: point.y }) };
-  if (!grid[bottomRow][point.y].isObstacle) { neighbours.push({ x: bottomRow, y: point.y }) };
-  if (!grid[point.x][leftColumn].isObstacle) { neighbours.push({ x: point.x, y: leftColumn }) };
-  if (!grid[point.x][rightColumn].isObstacle) { neighbours.push({ x: point.x, y: rightColumn }) };
+  if (!grid[topRow][point.col].isObstacle) { neighbours.push({ row: topRow, col: point.col }) };
+  if (!grid[bottomRow][point.col].isObstacle) { neighbours.push({ row: bottomRow, col: point.col }) };
+  if (!grid[point.row][leftColumn].isObstacle) { neighbours.push({ row: point.row, col: leftColumn }) };
+  if (!grid[point.row][rightColumn].isObstacle) { neighbours.push({ row: point.row, col: rightColumn }) };
 
   return neighbours;
 };
@@ -37,12 +37,12 @@ const calculateFindingState = function (pathFindingState, grid, destination) {
 
   const distanceBtwCells = 1;
   const neighbours = findNeighbours(currentCell, grid);
-  const distanceFromSrc = path[currentCell.x][currentCell.y].distance + distanceBtwCells;
+  const distanceFromSrc = path[currentCell.row][currentCell.col].distance + distanceBtwCells;
 
   for (const neighbour of neighbours) {
-    if (path[neighbour.x][neighbour.y].distance > distanceFromSrc) {
-      path[neighbour.x][neighbour.y].distance = distanceFromSrc;
-      path[neighbour.x][neighbour.y].previousCell = currentCell;
+    if (path[neighbour.row][neighbour.col].distance > distanceFromSrc) {
+      path[neighbour.row][neighbour.col].distance = distanceFromSrc;
+      path[neighbour.row][neighbour.col].previousCell = currentCell;
 
       cellsToVisit.push(neighbour);
     }
@@ -66,7 +66,7 @@ const initializePath = function (grid, source) {
     path.push(row);
   }
 
-  path[source.x][source.y].distance = 0;
+  path[source.row][source.col].distance = 0;
   return path;
 }
 
@@ -86,7 +86,7 @@ const shortestPath = function (grid, source, destination) {
 
   while (!isEqual(currentCell, source)) {
     shortestPath.unshift(currentCell);
-    currentCell = path[currentCell.x][currentCell.y].previousCell;
+    currentCell = path[currentCell.row][currentCell.col].previousCell;
   }
 
   return shortestPath;
@@ -100,6 +100,21 @@ const calculateCellPosition = function (actualPosition, cellSize) {
   return { row, col };
 }
 
+const calcRandCellPosInRange = function (grid, rowRange, colRange) {
+  const position = { row: -1, col: -1 };
+
+  while (true) {
+    const rowToDraw = randomNumberBetween(rowRange.min, rowRange.max);
+    const columnToDraw = randomNumberBetween(colRange.min, colRange.max);
+
+    if (!grid[rowToDraw][columnToDraw].isObstacle) {
+      position.row = rowToDraw;
+      position.col = columnToDraw;
+      return position;
+    }
+  }
+}
+
 module.exports = {
   randomNumberBetween,
   calculateFindingState,
@@ -108,4 +123,5 @@ module.exports = {
   initializePath,
   calculateActualPosition,
   calculateCellPosition,
+  calcRandCellPosInRange,
 }

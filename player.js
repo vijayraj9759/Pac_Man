@@ -1,26 +1,11 @@
 const r = require("raylib");
-const { randomNumberBetween, calculateActualPosition, calculateCellPosition } = require("./geometry");
-
-const calculatePosition = function (grid, rowRange, colRange) {
-  const position = { row: -1, col: -1 };
-
-  while (true) {
-    const rowToDraw = randomNumberBetween(rowRange.min, rowRange.max);
-    const columnToDraw = randomNumberBetween(colRange.min, colRange.max);
-
-    if (!grid[rowToDraw][columnToDraw].isObstacle) {
-      position.row = rowToDraw;
-      position.col = columnToDraw;
-      return position;
-    }
-  }
-}
+const { calcRandCellPosInRange, calculateActualPosition, calculateCellPosition } = require("./geometry");
 
 const createPlayer = function (grid, { player: color }, startingPosition, cellSize) {
   const rowRange = { min: 4, max: 9 };
   const colRange = { min: 0, max: 9 };
 
-  const cellPosition = calculatePosition(grid, rowRange, colRange);
+  const cellPosition = calcRandCellPosInRange(grid, rowRange, colRange);
 
   const { row, col } = cellPosition;
   const actualPosition = calculateActualPosition(row, col, startingPosition, cellSize);
