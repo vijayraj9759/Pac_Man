@@ -1,12 +1,12 @@
 const r = require("raylib");
-const { createGround, drawGround } = require("./ground");
+const { createMap, drawMap } = require("./map");
 const { createPlayer, drawPlayer, updatePlayer } = require("./player");
 const { createMonster, drawMonster, updateMonster } = require("./monster");
 
 function setup() {
   const WIDTH = 500;
   const HEIGHT = 500;
-  const FPS = 5;
+  const FPS = 50;
 
   r.SetTraceLogLevel(r.LOG_NONE);
   r.InitWindow(WIDTH, HEIGHT, "Hunter Assassin");
@@ -23,11 +23,16 @@ function setup() {
     monster: r.BLACK,
   }
 
-  const startingPosition = { x: 0, y: 0 };
+  const startingPosition = { x: 0, y: 0 };  // try to group these two.
   const cellSize = 50;
 
-  const ground = createGround();
+  const groundConfig = {
+    rows: WIDTH / cellSize,
+    columns: HEIGHT / cellSize,
+    obstaclesRange: { min: 1, max: 4 },
+  }
 
+  const ground = createMap(groundConfig);
   const player = createPlayer(ground.grid, colorPalatte, startingPosition, cellSize);
   const monster = createMonster(ground.grid, colorPalatte, startingPosition, cellSize);
 
@@ -52,7 +57,7 @@ function draw({ ground, startingPosition, cellSize, player, monster }) {
   r.BeginDrawing();
   r.ClearBackground(r.WHITE);
 
-  drawGround(ground, startingPosition, cellSize);
+  drawMap(ground, startingPosition, cellSize);
   drawPlayer(player);
   drawMonster(monster)
 

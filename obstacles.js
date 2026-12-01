@@ -1,9 +1,23 @@
 const { randomNumberBetween } = require("./geometry");
 
 const getObstaclesPositions = function () {
+  // Obstacles Positions is manual here.
   return [
     { x: 0, y: 0 }, { x: 0, y: 9 }, { x: 9, y: 0 }, { x: 9, y: 9 }, { x: 5, y: 5 }, { x: 8, y: 5 }, { x: 0, y: 5 }, { x: 5, y: 0 }, { x: 5, y: 9 }, { x: 2, y: 3 }
   ];
+}
+
+const initializeObstacles = function (grid, obstaclePoints, obstaclesRange) {
+  const { min, max } = obstaclesRange;
+  console.log(min, max);
+
+  for (const point of obstaclePoints) {
+    const noOfObstacles = randomNumberBetween(min, max);
+    console.log(point);
+    addObstacles(grid, point, noOfObstacles);
+  }
+
+  return grid;
 }
 
 const findNextObstacle = function (grid, currObstacle) {
@@ -57,4 +71,5 @@ const addObstacles = function (grid, currPosition, noOfObstacles) {
 module.exports = {
   addObstacles,
   getObstaclesPositions,
+  initializeObstacles,
 }

@@ -38,10 +38,10 @@ const updateMonster = function (monster, player, { grid }, startingPosition, cel
   if (path.length > 0) {
     const [step] = path;
     monster.cellPosition = step;
-    if (monster.cellPosition !== undefined) {
-      const { row, col } = monster.cellPosition;
-      monster.actualPosition = calculateActualPosition(row, col, startingPosition, cellSize);
-    }
+
+    const { row, col } = monster.cellPosition;
+    monster.actualPosition = calculateActualPosition(row, col, startingPosition, cellSize);
+
   }
 
 }
