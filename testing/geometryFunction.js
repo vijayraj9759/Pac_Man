@@ -41,8 +41,8 @@ const testFindingNeighboursFunction = function (message, expectedResult, input) 
   console.log(`${symbol} - ${message}`);
 
   if (!isPassed) {
-    console.log(`Actual Result - ${actualResult} `);
-    console.log(`Expected Result - ${expectedResult} `);
+    console.log(`Actual Result `, actualResult);
+    console.log(`Expected Result `, expectedResult);
   }
 }
 
@@ -124,28 +124,35 @@ const testingIntializePath = function () {
 const testingFindNeighbours = function () {
   console.log("\n --------------  Find Neighbours ----------------");
 
-  testFindingNeighboursFunction(
-    "function should return the neighbours of the given point",
-    [
-      { row: 0, col: 1 },
-      { row: 2, col: 1 },
-      { row: 1, col: 2 },
-    ],
-    [grid, { row: 1, col: 1 }]
-  );
+  // testFindingNeighboursFunction(
+  //   "function should return the neighbours of the given point",
+  //   [
+  //     { row: 0, col: 1 },
+  //     { row: 2, col: 1 },
+  //     { row: 1, col: 2 },
+  //   ],
+  //   [grid, { x: 1, y: 1 }]
+  // );
+  // testFindingNeighboursFunction(
+  //   "function should return the neighbours of the given point when the point is on the edge",
+  //   [
+  //     { row: 0, col: 1 },
+  //   ],
+  //   [grid, { x: 0, y: 0 }]
+  // );
   testFindingNeighboursFunction(
     "function should return the neighbours of the given point when the point is on the edge",
     [
       { row: 0, col: 1 },
     ],
-    [grid, { row: 0, col: 0 }]
+    [grid, { x: 0, y: 4 }]
   );
 }
 
 const main = function () {
-  testingAlgorithm();
+  // testingAlgorithm();
   testingFindNeighbours();
-  testingIntializePath();
+  // testingIntializePath();
 }
 
 

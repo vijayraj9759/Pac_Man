@@ -4,27 +4,77 @@ const randomNumberBetween = function (min, max) {
   return Math.floor(Math.random() * (max - min + 1) + min);
 };
 
-const calculateActualPosition = function (i, j, startingPosition, cellSize) {
+const calculateActualPosition = function (row, col, initialPosition, cellSize) {
   return {
-    x: j * cellSize + startingPosition.x,
-    y: i * cellSize + startingPosition.y
+    x: col * cellSize + initialPosition.x,
+    y: row * cellSize + initialPosition.y
   }
 }
 
-const findNeighbours = function (point, grid) {
-  const topRow = Math.max(0, point.row - 1);
-  const bottomRow = Math.min(point.row + 1, grid.length - 1);
+const calculateCellPosition = function (actualPosition, cellSize) {
+  const { x, y } = actualPosition;
 
-  const leftColumn = Math.max(0, point.col - 1);
-  const rightColumn = Math.min(grid[0].length - 1, point.col + 1);
+  const row = Math.floor(y / cellSize);
+  const col = Math.floor(x / cellSize);
 
+  return { row, col };
+}
+
+const topNeighbour = function (point) {
+  return { row: Math.max(0, point.row - 1), col: point.col };
+};
+
+const bottomNeighbour = function (point, grid) {
+  return { row: Math.min(point.row + 1, grid.length - 1), col: point.col };
+};
+
+const leftNeighbour = function (point) {
+  return { row: point.row, col: Math.max(0, point.col - 1) };
+};
+
+const rightNeighbour = function (point, grid) {
+  return { row: point.row, col: Math.min(grid[point.row].length - 1, point.col + 1) };
+}
+
+const neighbourByDirection = function (direction) {
+  const neighbours = {
+    1: topNeighbour,
+    2: rightNeighbour,
+    3: bottomNeighbour,
+    4: leftNeighbour
+  }
+
+  return neighbours[direction];
+}
+
+const findAllNeighbours = function (point, grid) {
   const neighbours = [];
-  if (!grid[topRow][point.col].isObstacle) { neighbours.push({ row: topRow, col: point.col }) };
-  if (!grid[bottomRow][point.col].isObstacle) { neighbours.push({ row: bottomRow, col: point.col }) };
-  if (!grid[point.row][leftColumn].isObstacle) { neighbours.push({ row: point.row, col: leftColumn }) };
-  if (!grid[point.row][rightColumn].isObstacle) { neighbours.push({ row: point.row, col: rightColumn }) };
+
+  const top = topNeighbour(point);
+  const bottom = bottomNeighbour(point, grid);
+  const left = leftNeighbour(point);
+  const right = rightNeighbour(point, grid);
+
+  neighbours.push(top, bottom, left, right);
 
   return neighbours;
+}
+
+
+const hasObstacle = function (grid, position) {
+  return grid[position.row][position.col].isObstacle;
+}
+
+const findEmptyNeighbours = function (point, grid) {
+  const neighbours = findAllNeighbours(point, grid);
+
+  const emptyNeighbours = [];
+
+  for (const neighbour of neighbours) {
+    if (!hasObstacle(grid, neighbour)) emptyNeighbours.push(neighbour);
+  }
+
+  return emptyNeighbours;
 };
 
 const calculateFindingState = function (pathFindingState, grid, destination) {
@@ -36,7 +86,7 @@ const calculateFindingState = function (pathFindingState, grid, destination) {
   }
 
   const distanceBtwCells = 1;
-  const neighbours = findNeighbours(currentCell, grid);
+  const neighbours = findEmptyNeighbours(currentCell, grid);
   const distanceFromSrc = path[currentCell.row][currentCell.col].distance + distanceBtwCells;
 
   for (const neighbour of neighbours) {
@@ -92,13 +142,6 @@ const shortestPath = function (grid, source, destination) {
   return shortestPath;
 }
 
-const calculateCellPosition = function (actualPosition, cellSize) {
-  const { x, y } = actualPosition;
-  const row = Math.floor(y / cellSize);
-  const col = Math.floor(x / cellSize);
-
-  return { row, col };
-}
 
 const calcRandCellPosInRange = function (grid, rowRange, colRange) {
   const position = { row: -1, col: -1 };
@@ -118,10 +161,11 @@ const calcRandCellPosInRange = function (grid, rowRange, colRange) {
 module.exports = {
   randomNumberBetween,
   calculateFindingState,
-  findNeighbours,
+  findNeighbours: findEmptyNeighbours,
   shortestPath,
   initializePath,
   calculateActualPosition,
   calculateCellPosition,
   calcRandCellPosInRange,
+  neighbourByDirection,
 }

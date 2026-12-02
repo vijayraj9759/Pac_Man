@@ -32,7 +32,7 @@ function setup() {
     obstaclesRange: { min: 1, max: 4 },
   }
 
-  const ground = createMap(groundConfig);
+  const ground = createMap(groundConfig, startingPosition, cellSize);
   const player = createPlayer(ground.grid, colorPalatte, startingPosition, cellSize);
   const monster = createMonster(ground.grid, colorPalatte, startingPosition, cellSize);
 
