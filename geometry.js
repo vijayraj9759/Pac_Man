@@ -1,8 +1,9 @@
 const { isEqual } = require("../../../diwali_breaks/deep_equality/function.js");
+const r = require("raylib");
 
-const randomNumberBetween = function (min, max) {
-  return Math.floor(Math.random() * (max - min + 1) + min);
-};
+// const randomNumberBetween = function (min, max) {
+//   return Math.floor(Math.random() * (max - min + 1) + min);
+// };
 
 const calculateActualPosition = function (row, col, initialPosition, cellSize) {
   return {
@@ -60,7 +61,6 @@ const findAllNeighbours = function (point, grid) {
   return neighbours;
 }
 
-
 const hasObstacle = function (grid, position) {
   return grid[position.row][position.col].isObstacle;
 }
@@ -81,9 +81,7 @@ const calculateFindingState = function (pathFindingState, grid, destination) {
   const { cellsToVisit, path } = pathFindingState;
   const currentCell = cellsToVisit.shift();
 
-  if (isEqual(currentCell, destination)) {
-    return pathFindingState;
-  }
+  if (isEqual(currentCell, destination)) { return pathFindingState; }
 
   const distanceBtwCells = 1;
   const neighbours = findEmptyNeighbours(currentCell, grid);
@@ -101,28 +99,18 @@ const calculateFindingState = function (pathFindingState, grid, destination) {
   return pathFindingState;
 }
 
-const initializePath = function (grid, source) {
-  const path = [];
+const initPath = (grid, source) => {
+  const initializedPath = grid.map(row => row.map(initRows));
 
-  for (let i = 0; i < grid.length; i++) {
-    const row = [];
-    for (let j = 0; j < grid[0].length; j++) {
-      const cell = {
-        distance: Infinity,
-        previousCell: undefined
-      }
-      row.push(cell);
-    }
-    path.push(row);
-  }
+  initializedPath[source.row][source.col].distance = 0;
 
-  path[source.row][source.col].distance = 0;
-  return path;
+  return initializedPath;
 }
 
 const shortestPath = function (grid, source, destination) {
-  const path = initializePath(grid, source);
   const cellsToVisit = [];
+  const shortestPath = [];
+  const path = initPath(grid, source);
 
   cellsToVisit.push(source);
   const findingState = { path, cellsToVisit };
@@ -131,7 +119,6 @@ const shortestPath = function (grid, source, destination) {
     calculateFindingState(findingState, grid, destination);
   }
 
-  const shortestPath = [];
   let currentCell = destination;
 
   while (!isEqual(currentCell, source)) {
@@ -147,8 +134,8 @@ const calcRandCellPosInRange = function (grid, rowRange, colRange) {
   const position = { row: -1, col: -1 };
 
   while (true) {
-    const rowToDraw = randomNumberBetween(rowRange.min, rowRange.max);
-    const columnToDraw = randomNumberBetween(colRange.min, colRange.max);
+    const rowToDraw = r.GetRandomValue(rowRange.min, rowRange.max);
+    const columnToDraw = r.GetRandomValue(colRange.min, colRange.max);
 
     if (!grid[rowToDraw][columnToDraw].isObstacle) {
       position.row = rowToDraw;
@@ -159,13 +146,17 @@ const calcRandCellPosInRange = function (grid, rowRange, colRange) {
 }
 
 module.exports = {
-  randomNumberBetween,
   calculateFindingState,
-  findNeighbours: findEmptyNeighbours,
+  findEmptyNeighbours,
   shortestPath,
-  initializePath,
   calculateActualPosition,
   calculateCellPosition,
   calcRandCellPosInRange,
   neighbourByDirection,
+}
+
+function initRows() {
+  return {
+    distance: Infinity, previousCell: undefined
+  };
 }

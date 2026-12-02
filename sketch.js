@@ -3,7 +3,7 @@ const { createMap, drawMap } = require("./map");
 const { createPlayer, drawPlayer, updatePlayer } = require("./player");
 const { createMonster, drawMonster, updateMonster } = require("./monster");
 
-function setup() {
+const setup = () => {
   const WIDTH = 500;
   const HEIGHT = 500;
   const FPS = 50;
@@ -48,16 +48,16 @@ function setup() {
   return world;
 }
 
-function update({ player, cellSize, monster, ground, startingPosition }) {
+const update = ({ player, cellSize, monster, ground, startingPosition }) => {
   updatePlayer(player, cellSize);
   updateMonster(monster, player, ground, startingPosition, cellSize)
 }
 
-function draw({ ground, startingPosition, cellSize, player, monster }) {
+const draw = ({ ground, startingPosition, cellSize, player, monster }) => {
   r.BeginDrawing();
   r.ClearBackground(r.WHITE);
 
-  drawMap(ground, startingPosition, cellSize);
+  drawMap(ground, cellSize);
   drawPlayer(player);
   drawMonster(monster)
 
@@ -65,11 +65,11 @@ function draw({ ground, startingPosition, cellSize, player, monster }) {
 
 }
 
-function running() {
+const running = () => {
   return !r.WindowShouldClose();
 }
 
-function teardown() {
+const teardown = () => {
   r.CloseWindow();
 }
 

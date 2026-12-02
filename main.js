@@ -1,6 +1,6 @@
 const sketch = require("./sketch.js");
 
-function loop(world) {
+const loop = world => {
 
   while (sketch.running()) {
     sketch.update(world);
@@ -9,7 +9,7 @@ function loop(world) {
 
 }
 
-function main() {
+const main = () => {
 
   const world = sketch.setup();
   loop(world);
