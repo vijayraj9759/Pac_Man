@@ -1,11 +1,15 @@
 const r = require("raylib");
-const { createMap, drawMap } = require("./map");
+const { createMap, drawMap } = require("./maze");
 const { createPlayer, drawPlayer, updatePlayer } = require("./player");
 const { createMonster, drawMonster, updateMonster } = require("./monster");
 
 const setup = () => {
-  const WIDTH = 500;
-  const HEIGHT = 500;
+  const rows = 21;
+  const columns = 20;
+  const cellSize = { width: 50, height: 50 };
+
+  const WIDTH = columns * cellSize.width;
+  const HEIGHT = rows * cellSize.height;
   const FPS = 50;
 
   r.SetTraceLogLevel(r.LOG_NONE);
@@ -20,21 +24,23 @@ const setup = () => {
 
   const colorPalatte = {
     player: r.YELLOW,
-    monster: r.BLACK,
+    monster: r.RED,
   }
 
   const startingPosition = { x: 0, y: 0 };  // try to group these two.
-  const cellSize = 50;
 
-  const groundConfig = {
-    rows: WIDTH / cellSize,
-    columns: HEIGHT / cellSize,
+  const mazeConfig = {
+    rows,
+    columns,
+    cellSize,
+    startingPosition,
     obstaclesRange: { min: 1, max: 4 },
   }
 
-  const ground = createMap(groundConfig, startingPosition, cellSize);
+  const ground = createMap(mazeConfig, startingPosition, cellSize);
   const player = createPlayer(ground.grid, colorPalatte, startingPosition, cellSize);
   const monster = createMonster(ground.grid, colorPalatte, startingPosition, cellSize);
+  console.log(ground.grid);
 
   const world = {
     screen,

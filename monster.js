@@ -10,26 +10,20 @@ const createMonster = function (grid, { monster: color }, startingPosition, cell
   const { row, col } = cellPosition;
   const actualPosition = calculateActualPosition(row, col, startingPosition, cellSize);
 
-  const centerDistance = cellSize / 2;
-  const radius = cellSize / 3;
-
-  actualPosition.x = actualPosition.x + centerDistance;
-  actualPosition.y = actualPosition.y + centerDistance;
-
   return {
     cellPosition,
     actualPosition,
-    radius,
+    size: { width: cellSize.width, height: cellSize.height },
     color
   }
 }
 
 const drawMonster = function (monster) {
-  const { actualPosition, radius, color } = monster;
+  const { actualPosition, size, color } = monster;
   const { x, y } = actualPosition;
-  console.log(monster);
+  const { width, height } = size;
 
-  r.DrawCircle(x, y, radius, color);
+  r.DrawRectangle(x, y, width, height, color);
 }
 
 const updateMonster = function (monster, player, { grid }, startingPosition, cellSize) {
@@ -41,7 +35,6 @@ const updateMonster = function (monster, player, { grid }, startingPosition, cel
 
     const { row, col } = monster.cellPosition;
     monster.actualPosition = calculateActualPosition(row, col, startingPosition, cellSize);
-
   }
 
 }

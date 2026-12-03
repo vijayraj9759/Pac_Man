@@ -10,8 +10,8 @@ const createPlayer = function (grid, { player: color }, startingPosition, cellSi
   const { row, col } = cellPosition;
   const actualPosition = calculateActualPosition(row, col, startingPosition, cellSize);
 
-  const centerDistance = cellSize / 2;
-  const radius = cellSize / 3;
+  const centerDistance = cellSize.width / 2;
+  const radius = cellSize.width / 3;
 
   actualPosition.x = actualPosition.x + centerDistance;
   actualPosition.y = actualPosition.y + centerDistance;
