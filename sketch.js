@@ -4,8 +4,8 @@ const { createPlayer, drawPlayer, updatePlayer } = require("./player");
 const { createMonster, drawMonster, updateMonster } = require("./monster");
 
 const setup = () => {
-  const rows = 21;
-  const columns = 20;
+  const rows = 20;
+  const columns = 19;
   const cellSize = { width: 50, height: 50 };
 
   const WIDTH = columns * cellSize.width;
