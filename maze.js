@@ -2,41 +2,49 @@ const r = require("raylib");
 const { calculateActualPosition } = require("./geometry");
 const { getObstaclesPositions, markObstacles } = require("./obstacles");
 
-const initializeGrid = (rows, columns, startingPosition, cellSize) => {
+const initializeGround = (rows, columns, cellSize, color) => {
   return [..." ".repeat(rows)].map((element, row) => {
 
-    return [..." ".repeat(columns)].map((element, col) => ({
-      isObstacle: false,
-      position: calculateActualPosition(row, col, startingPosition, cellSize),
-      color: r.BLACK
-    }))
+    return [..." ".repeat(columns)].map((element, col) => {
+      const position = calculateActualPosition(row, col, cellSize);
+
+      return {
+        shape: {
+          x: position.x,
+          y: position.y,
+          width: cellSize.width,
+          height: cellSize.height
+        },
+        isObstacle: false,
+        color
+      }
+
+    })
 
   });
+};
+
+const createMaze = (config) => {
+  const { rows, columns, cellSize, color } = config;
+  const obstaclePositions = getObstaclesPositions();
+
+  const ground = initializeGround(rows, columns, cellSize, color.ground);
+
+  markObstacles(obstaclePositions, ground, color.obstacle);
+
+  return ground;
 }
 
-const createMap = function (config, startingPosition, cellSize) {
-  const { rows, columns } = config;
-
-  let grid = initializeGrid(rows, columns, startingPosition, cellSize);
-
-  const obstaclePoints = getObstaclesPositions();
-  grid = markObstacles(obstaclePoints, grid);
-
-  return { grid };
-}
-
-const drawMap = function ({ grid }, cellSize) {
-  grid.map(row => {
-
+const drawMaze = (maze) => {
+  maze.map(row => {
     row.map((cell) => {
-      const { position, color } = cell;
-      r.DrawRectangle(position.x, position.y, cellSize.width, cellSize.height, color)
+      const { shape, color } = cell;
+      r.DrawRectangleRec(shape, color);
     })
   })
 }
 
-
 module.exports = {
-  createMap,
-  drawMap,
+  createMaze,
+  drawMaze,
 }

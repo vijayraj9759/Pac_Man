@@ -1,14 +1,10 @@
 const r = require("raylib");
-const { calcRandCellPosInRange, calculateActualPosition, shortestPath } = require("./geometry");
+const { calculateActualPosition, shortestPath } = require("./geometry");
 
-const createMonster = function (grid, { monster: color }, startingPosition, cellSize) {
-  const rowRange = { min: 0, max: 1 };
-  const colRange = { min: 0, max: 9 };
-
-  const cellPosition = calcRandCellPosInRange(grid, rowRange, colRange);
+const createMonster = function (grid, { monster: color }, cellSize) {
 
   const { row, col } = cellPosition;
-  const actualPosition = calculateActualPosition(row, col, startingPosition, cellSize);
+  const actualPosition = calculateActualPosition(row, col, cellSize);
 
   return {
     cellPosition,
@@ -26,7 +22,7 @@ const drawMonster = function (monster) {
   r.DrawRectangle(x, y, width, height, color);
 }
 
-const updateMonster = function (monster, player, { grid }, startingPosition, cellSize) {
+const updateMonster = function (monster, player, { grid }, cellSize) {
   const path = shortestPath(grid, monster.cellPosition, player.cellPosition);
 
   if (path.length > 0) {
@@ -34,7 +30,7 @@ const updateMonster = function (monster, player, { grid }, startingPosition, cel
     monster.cellPosition = step;
 
     const { row, col } = monster.cellPosition;
-    monster.actualPosition = calculateActualPosition(row, col, startingPosition, cellSize);
+    monster.actualPosition = calculateActualPosition(row, col, cellSize);
   }
 
 }

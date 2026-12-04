@@ -1,10 +1,10 @@
 const { isEqual } = require("../../../diwali_breaks/deep_equality/function.js");
 const r = require("raylib");
 
-const calculateActualPosition = function (row, col, initialPosition, cellSize) {
+const calculateActualPosition = function (row, col, cellSize) {
   return {
-    x: col * cellSize.width + initialPosition.x,
-    y: row * cellSize.height + initialPosition.y
+    x: col * cellSize.width,
+    y: row * cellSize.height,
   }
 }
 
@@ -68,7 +68,9 @@ const findEmptyNeighbours = function (point, grid) {
 };
 
 const initPath = (grid, source) => {
-  const initializedPath = grid.map(row => row.map(initRows));
+  const initializedPath = grid.map(row => row.map(() => (
+    { distance: Infinity, previousCell: undefined }
+  )));
 
   initializedPath[source.row][source.col].distance = 0;
 
@@ -120,34 +122,12 @@ const shortestPath = function (grid, source, destination) {
   return shortestPath;
 }
 
-
-const calcRandCellPosInRange = function (grid, rowRange, colRange) {
-  const position = { row: -1, col: -1 };
-
-  while (true) {
-    const rowToDraw = r.GetRandomValue(rowRange.min, rowRange.max);
-    const columnToDraw = r.GetRandomValue(colRange.min, colRange.max);
-
-    if (!grid[rowToDraw][columnToDraw].isObstacle) {
-      position.row = rowToDraw;
-      position.col = columnToDraw;
-      return position;
-    }
-  }
-}
-
 module.exports = {
   calculateFindingState,
   findEmptyNeighbours,
   shortestPath,
   calculateActualPosition,
   calculateCellPosition,
-  calcRandCellPosInRange,
   neighbourByDirection,
 }
 
-function initRows() {
-  return {
-    distance: Infinity, previousCell: undefined
-  };
-}

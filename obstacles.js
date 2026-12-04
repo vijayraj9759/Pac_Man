@@ -119,10 +119,11 @@ const getObstaclesPositions = () => {
 
 }
 
-const markObstacles = (obstaclePoints, grid) => {
-  obstaclePoints.map((point) => {
-    grid[point.row][point.col].isObstacle = true;
-    grid[point.row][point.col].color = r.BLUE
+const markObstacles = (positions, grid, color) => {
+  positions.map((position) => {
+    const cell = grid[position.row][position.col];
+    cell.isObstacle = true;
+    cell.color = color;
   })
 
   return grid;

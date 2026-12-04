@@ -1,7 +1,6 @@
 const r = require("raylib");
-const { createMap, drawMap } = require("./maze");
-const { createPlayer, drawPlayer, updatePlayer } = require("./player");
-const { createMonster, drawMonster, updateMonster } = require("./monster");
+const { createMaze, drawMaze } = require("./maze");
+const { createPacMan, drawPacMan } = require("./pacMan");
 
 const setup = () => {
   const rows = 32;
@@ -22,50 +21,43 @@ const setup = () => {
     fps: FPS
   }
 
-  const colorPalatte = {
-    player: r.YELLOW,
-    monster: r.RED,
-  }
-
-  const startingPosition = { x: 0, y: 0 };  // try to group these two.
-
   const mazeConfig = {
     rows,
     columns,
     cellSize,
-    startingPosition,
-    obstaclesRange: { min: 1, max: 4 },
+    color: { ground: r.BLACK, obstacle: r.BLUE }
   }
 
-  const ground = createMap(mazeConfig, startingPosition, cellSize);
-  const player = createPlayer(ground.grid, colorPalatte, startingPosition, cellSize);
-  const monster = createMonster(ground.grid, colorPalatte, startingPosition, cellSize);
-  console.log(ground.grid);
+  const pacManConfig = {
+    initialPosition: { row: 23, col: 14 },
+    size: cellSize,
+    color: r.YELLOW,
+    radiusFactor: 0.34,
+    centerPositionFactor: 0.5,
+  }
+
+  const maze = createMaze(mazeConfig);
+  const pacMan = createPacMan(pacManConfig);
 
   const world = {
     screen,
-    ground,
-    startingPosition,
-    cellSize,
-    player,
-    monster
+    mazeConfig,
+    maze,
+    pacMan
   }
 
   return world;
 }
 
-const update = ({ player, cellSize, monster, ground, startingPosition }) => {
-  updatePlayer(player, cellSize);
-  updateMonster(monster, player, ground, startingPosition, cellSize)
+const update = () => {
 }
 
-const draw = ({ ground, startingPosition, cellSize, player, monster }) => {
+const draw = (world) => {
   r.BeginDrawing();
   r.ClearBackground(r.WHITE);
 
-  drawMap(ground, cellSize);
-  drawPlayer(player);
-  drawMonster(monster)
+  drawMaze(world.maze);
+  drawPacMan(world.pacMan);
 
   r.EndDrawing();
 
