@@ -1,6 +1,6 @@
 const r = require("raylib");
-const { createMaze, drawMaze } = require("./maze");
-const { createPacMan, drawPacMan } = require("./pacMan");
+const { createMaze, drawMaze } = require("./src/maze");
+const { createPacMan, drawPacMan, updatePacMan } = require("./src/pacMan");
 
 const setup = () => {
   const rows = 32;
@@ -32,8 +32,9 @@ const setup = () => {
     initialPosition: { row: 23, col: 14 },
     size: cellSize,
     color: r.YELLOW,
-    radiusFactor: 0.34,
-    centerPositionFactor: 0.5,
+    radiusFactor: 0.7,
+    centerPositionFactor: 0.7,
+    initialVelocity: { x: 250, y: 250 },
   }
 
   const maze = createMaze(mazeConfig);
@@ -49,7 +50,10 @@ const setup = () => {
   return world;
 }
 
-const update = () => {
+const update = ({ pacMan, maze }) => {
+  const dt = r.GetFrameTime();
+
+  updatePacMan(pacMan, maze, dt);
 }
 
 const draw = (world) => {

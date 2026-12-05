@@ -1,4 +1,4 @@
-const { isEqual } = require("../../../diwali_breaks/deep_equality/function.js");
+const { isEqual } = require("../../../../diwali_breaks/deep_equality/function.js");
 const r = require("raylib");
 
 const calculateActualPosition = function (row, col, cellSize) {
@@ -123,11 +123,11 @@ const shortestPath = function (grid, source, destination) {
 }
 
 module.exports = {
-  calculateFindingState,
-  findEmptyNeighbours,
-  shortestPath,
   calculateActualPosition,
   calculateCellPosition,
+  findEmptyNeighbours,
   neighbourByDirection,
+  calculateFindingState,
+  shortestPath,
 }
 

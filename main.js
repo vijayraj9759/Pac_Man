@@ -1,4 +1,4 @@
-const sketch = require("./sketch.js");
+const sketch = require("./index.js");
 
 const loop = world => {
 
