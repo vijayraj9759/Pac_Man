@@ -33,8 +33,8 @@ const setup = () => {
     initialPosition: { row: 23, col: 14 },
     size: cellSize,
     color: r.YELLOW,
-    radiusFactor: 0.7,
-    centerPositionFactor: 0.7,
+    radiusFactor: 0.3,
+    centerPositionFactor: 0.5,
     initialVelocity: { x: 250, y: 250 },
   };
 

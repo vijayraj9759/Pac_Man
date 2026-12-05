@@ -1,4 +1,5 @@
 const r = require("raylib");
+const { isEqual } = require("../../../../diwali_breaks/deep_equality/function.js");
 const { calculateActualPosition, calculateCellPosition } = require("./geometry");
 
 const createPacMan = function (config) {
@@ -19,10 +20,10 @@ const createPacMan = function (config) {
       size,
     },
     color,
-    direction: { x: 0, y: 0 },
-    shouldMove: false,
-    initialVelocity: config.initialVelocity,
-    velocity: { x: 0, y: 0 },
+    direction: { x: 1, y: 0 },
+    inputDirection: { x: 1, y: 0 },
+    shouldMove: true,
+    velocity: { ...config.initialVelocity },
   }
 };
 
@@ -35,13 +36,17 @@ const updateCellPosition = (pacMan) => {
   pacMan.cells.position = calculateCellPosition(pacMan.actual.center, pacMan.cells.size);
 }
 
-const isCenterValid = (center, radius, cellSize, maze) => {
+const findEdges = (center, radius) => {
   const topLeftEdge = { x: center.x - radius, y: center.y - radius };
   const topRightEdge = { x: center.x + radius, y: center.y - radius };
   const bottomLeftEdge = { x: center.x - radius, y: center.y + radius };
   const bottomRightEdge = { x: center.x + radius, y: center.y + radius };
 
-  const edgesToCheck = [topLeftEdge, bottomLeftEdge, topRightEdge, bottomRightEdge];
+  return [topLeftEdge, bottomLeftEdge, topRightEdge, bottomRightEdge];
+}
+
+const isCenterValid = (center, radius, cellSize, maze) => {
+  const edgesToCheck = findEdges(center, radius);
 
   const cellsPositions = edgesToCheck.map(edge => {
     return calculateCellPosition(edge, cellSize);
@@ -56,36 +61,41 @@ const calculateVelocity = (initialVelocity, direction, dt) => {
   return r.Vector2Scale(r.Vector2Multiply(initialVelocity, direction), dt);
 }
 
+const calculateCenter = (pacMan, direction, dt) => {
+  const velocity = calculateVelocity(pacMan.velocity, direction, dt);
+  const centerToMove = r.Vector2Add(velocity, pacMan.actual.center);
+
+  return centerToMove;
+}
+
 const move = (pacMan, maze, dt) => {
-  const { actual: actualPosition, cells: cellPosition } = pacMan;
-  const { size: cellSize } = cellPosition;
+  const centerToMove = calculateCenter(pacMan, pacMan.direction, dt);
 
-  pacMan.velocity = calculateVelocity(pacMan.initialVelocity, pacMan.direction, dt);
-  const centerToMove = r.Vector2Add(pacMan.velocity, actualPosition.center);
-
-  if (isCenterValid(centerToMove, actualPosition.radius, cellSize, maze)) {
-    actualPosition.center = centerToMove;
+  if (isCenterValid(centerToMove, pacMan.actual.radius, pacMan.cells.size, maze)) {
+    pacMan.actual.center = centerToMove;
   }
-
-  pacMan.shouldMove = false;
 }
 
 const updatePacMan = (pacMan, maze, dt) => {
   if (r.IsKeyDown(r.KEY_RIGHT)) {
-    pacMan.direction = { x: 1, y: 0 };
-    pacMan.shouldMove = true;
+    pacMan.inputDirection = { x: 1, y: 0 };
   }
   if (r.IsKeyDown(r.KEY_UP)) {
-    pacMan.direction = { x: 0, y: -1 };
-    pacMan.shouldMove = true;
+    pacMan.inputDirection = { x: 0, y: -1 };
   }
   if (r.IsKeyDown(r.KEY_DOWN)) {
-    pacMan.direction = { x: 0, y: 1 };
-    pacMan.shouldMove = true;
+    pacMan.inputDirection = { x: 0, y: 1 };
   }
   if (r.IsKeyDown(r.KEY_LEFT)) {
-    pacMan.direction = { x: -1, y: 0 };
-    pacMan.shouldMove = true;
+    pacMan.inputDirection = { x: -1, y: 0 };
+  }
+
+  if (!isEqual(pacMan.direction, pacMan.inputDirection)) {
+    const centerToMove = calculateCenter(pacMan, pacMan.inputDirection, dt);
+
+    pacMan.direction = isCenterValid(centerToMove, pacMan.actual.radius, pacMan.cells.size, maze) ?
+      pacMan.inputDirection :
+      pacMan.direction;
   }
 
   if (pacMan.shouldMove) {
