@@ -1,4 +1,5 @@
 const r = require("raylib");
+const { createBlinky, drawBlinky } = require("./src/blinky");
 const { createMaze, drawMaze } = require("./src/maze");
 const { createPacMan, drawPacMan, updatePacMan } = require("./src/pacMan");
 
@@ -35,22 +36,31 @@ const setup = () => {
     radiusFactor: 0.7,
     centerPositionFactor: 0.7,
     initialVelocity: { x: 250, y: 250 },
+  };
+
+  const blinkyConfig = {
+    initialPosition: { row: 15, col: 14 },
+    size: cellSize,
+    color: r.RED,
+    initialVelocity: { x: 2, y: 2 }
   }
 
   const maze = createMaze(mazeConfig);
   const pacMan = createPacMan(pacManConfig);
+  const blinky = createBlinky(blinkyConfig);
 
   const world = {
     screen,
     mazeConfig,
     maze,
-    pacMan
+    pacMan,
+    blinky,
   }
 
   return world;
 }
 
-const update = ({ pacMan, maze }) => {
+const update = ({ pacMan, maze, blinky }) => {
   const dt = r.GetFrameTime();
 
   updatePacMan(pacMan, maze, dt);
@@ -62,9 +72,9 @@ const draw = (world) => {
 
   drawMaze(world.maze);
   drawPacMan(world.pacMan);
+  drawBlinky(world.blinky);
 
   r.EndDrawing();
-
 }
 
 const running = () => {

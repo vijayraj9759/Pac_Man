@@ -6,8 +6,8 @@ const createPacMan = function (config) {
   const { row, col } = initialPosition;
 
   const radius = size.width * radiusFactor;
-  const centerOfCell = r.Vector2Scale({ x: size.width, y: size.height }, centerPositionFactor);
   const actualPosition = calculateActualPosition(row, col, size);
+  const centerOfCell = r.Vector2Scale({ x: size.width, y: size.height }, centerPositionFactor);
 
   return {
     actual: {
@@ -37,8 +37,8 @@ const updateCellPosition = (pacMan) => {
 
 const isCenterValid = (center, radius, cellSize, maze) => {
   const topLeftEdge = { x: center.x - radius, y: center.y - radius };
-  const bottomLeftEdge = { x: center.x - radius, y: center.y + radius };
   const topRightEdge = { x: center.x + radius, y: center.y - radius };
+  const bottomLeftEdge = { x: center.x - radius, y: center.y + radius };
   const bottomRightEdge = { x: center.x + radius, y: center.y + radius };
 
   const edgesToCheck = [topLeftEdge, bottomLeftEdge, topRightEdge, bottomRightEdge];
