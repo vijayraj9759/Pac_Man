@@ -1,6 +1,6 @@
 const r = require("raylib");
-const { isEqual } = require("../../../../diwali_breaks/deep_equality/function.js");
 const { calculateActualPosition, calculateCellPosition } = require("./geometry");
+const { isEqual } = require("../../../../diwali_breaks/deep_equality/function.js");
 
 const createPacMan = function (config) {
   const { initialPosition, size, color, radiusFactor, centerPositionFactor } = config;

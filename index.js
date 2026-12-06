@@ -1,6 +1,6 @@
 const r = require("raylib");
-const { createBlinky, drawBlinky } = require("./src/blinky");
 const { createMaze, drawMaze } = require("./src/maze");
+const { createBlinky, drawBlinky, updateBlinky } = require("./src/blinky");
 const { createPacMan, drawPacMan, updatePacMan } = require("./src/pacMan");
 
 const setup = () => {
@@ -10,7 +10,7 @@ const setup = () => {
 
   const WIDTH = columns * cellSize.width;
   const HEIGHT = rows * cellSize.height;
-  const FPS = 50;
+  const FPS = 60;
 
   r.SetTraceLogLevel(r.LOG_NONE);
   r.InitWindow(WIDTH, HEIGHT, "Hunter Assassin");
@@ -35,14 +35,14 @@ const setup = () => {
     color: r.YELLOW,
     radiusFactor: 0.3,
     centerPositionFactor: 0.5,
-    initialVelocity: { x: 250, y: 250 },
+    initialVelocity: { x: 200, y: 200 },
   };
 
   const blinkyConfig = {
-    initialPosition: { row: 15, col: 14 },
+    initialPosition: { row: 2, col: 26 },
     size: cellSize,
     color: r.RED,
-    initialVelocity: { x: 2, y: 2 }
+    velocity: { x: 200, y: 200 }
   }
 
   const maze = createMaze(mazeConfig);
@@ -64,6 +64,7 @@ const update = ({ pacMan, maze, blinky }) => {
   const dt = r.GetFrameTime();
 
   updatePacMan(pacMan, maze, dt);
+  updateBlinky(blinky, pacMan, maze, dt);
 }
 
 const draw = (world) => {
