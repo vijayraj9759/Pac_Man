@@ -52,18 +52,12 @@ const calculatePosition = (blinky, direction, dt) => {
   return r.Vector2Add(velocity, currentPosition);
 }
 
-const updatePosition = (blinky, maze, dt) => {
+const updatePosition = (blinky, destination, maze, dt) => {
   const cellSize = blinky.cells.size;
   let position = calculatePosition(blinky, blinky.direction, dt);
 
   if (!isPositionValid(blinky, maze, position)) {
-    if (isEqual(blinky.direction, { x: 1, y: 0 }) || isEqual(blinky.direction, { x: 0, y: 1 })) {
-      const { row, col } = calculateCellPosition(position, cellSize);
-      position = calculateActualPosition(row, col, cellSize);
-    } else {
-      const { row, col } = calculateCellPosition({ x: blinky.actual.x, y: blinky.actual.y }, cellSize);
-      position = calculateActualPosition(row, col, cellSize);
-    }
+    position = calculateActualPosition(destination.row, destination.col, cellSize);
   }
 
   blinky.actual.x = position.x;
@@ -105,11 +99,12 @@ const calculateDirection = (blinky, destination, maze, dt) => {
     y: Math.sign(destination.row - blinky.cells.position.row),
   };
 
-  if (isEqual(updatedDirection, blinky.direction)) return blinky.direction;
+  if (isEqual(updatedDirection, blinky.direction)) { return blinky.direction; }
 
   const updatedPosition = calculatePosition(blinky, updatedDirection, dt);
+  const result = isPositionValid(blinky, maze, updatedPosition);
 
-  return isPositionValid(blinky, maze, updatedPosition) ? updatedDirection : blinky.direction;
+  return result ? updatedDirection : blinky.direction;
 }
 
 const updateBlinky = (blinky, pacMan, maze, dt) => {
@@ -121,7 +116,7 @@ const updateBlinky = (blinky, pacMan, maze, dt) => {
 
   blinky.direction = calculateDirection(blinky, destination, maze, dt);
 
-  updatePosition(blinky, maze, dt);
+  updatePosition(blinky, destination, maze, dt);
   updateCellPosition(blinky);
 }
 

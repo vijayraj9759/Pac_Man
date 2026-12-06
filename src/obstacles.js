@@ -52,11 +52,18 @@ const getObstaclesPositions = () => {
     { row: 12, col: 5 }, { row: 12, col: 8 }, { row: 12, col: 20 }, { row: 12, col: 23 },
 
     { row: 13, col: 0 }, { row: 13, col: 1 }, { row: 13, col: 2 }, { row: 13, col: 3 }, { row: 13, col: 4 }, { row: 13, col: 5 },
-    { row: 13, col: 8 }, { row: 13, col: 25 },
+    { row: 13, col: 8 },
+    { row: 13, col: 11 }, { row: 13, col: 12 }, { row: 13, col: 16 }, { row: 13, col: 17 },
+    { row: 13, col: 25 },
     { row: 13, col: 23 }, { row: 13, col: 24 }, { row: 13, col: 20 }, { row: 13, col: 26 }, { row: 13, col: 27 }, { row: 13, col: 28 },
 
+    { row: 14, col: 11 }, { row: 14, col: 17 },
+    { row: 15, col: 11 }, { row: 15, col: 17 },
+
     { row: 16, col: 0 }, { row: 16, col: 1 }, { row: 16, col: 2 }, { row: 16, col: 3 }, { row: 16, col: 4 }, { row: 16, col: 5 },
-    { row: 16, col: 8 }, { row: 16, col: 20 },
+    { row: 16, col: 8 },
+    { row: 16, col: 11 }, { row: 16, col: 12 }, { row: 16, col: 13 }, { row: 16, col: 14 }, { row: 16, col: 15 }, { row: 16, col: 16 }, { row: 16, col: 17 },
+    { row: 16, col: 20 },
     { row: 16, col: 23 }, { row: 16, col: 24 }, { row: 16, col: 25 }, { row: 16, col: 26 }, { row: 16, col: 27 }, { row: 16, col: 28 },
 
 

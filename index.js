@@ -10,7 +10,7 @@ const setup = () => {
 
   const WIDTH = columns * cellSize.width;
   const HEIGHT = rows * cellSize.height;
-  const FPS = 60;
+  const FPS = 100;
 
   r.SetTraceLogLevel(r.LOG_NONE);
   r.InitWindow(WIDTH, HEIGHT, "Hunter Assassin");
@@ -39,10 +39,11 @@ const setup = () => {
   };
 
   const blinkyConfig = {
-    initialPosition: { row: 2, col: 26 },
+    // initialPosition: { row: 2, col: 26 },
+    initialPosition: { row: 15, col: 15 },
     size: cellSize,
     color: r.RED,
-    velocity: { x: 200, y: 200 }
+    velocity: { x: 100, y: 100 }
   }
 
   const maze = createMaze(mazeConfig);

@@ -105,6 +105,7 @@ const shortestPath = (grid, source, destination) => {
   const shortestPath = [];
   const path = initPath(grid, source);
 
+
   cellsToVisit.push(source);
   const findingState = { path, cellsToVisit };
 
