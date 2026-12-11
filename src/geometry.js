@@ -1,12 +1,13 @@
-const { isEqual } = require("../../../../diwali_breaks/deep_equality/function.js");
-const r = require("raylib");
+const {
+  isEqual,
+} = require("../../../../excercises/diwali_breaks/deep_equality/function");
 
 const calculateActualPosition = (row, col, cellSize) => {
   return {
     x: col * cellSize.width,
     y: row * cellSize.height,
-  }
-}
+  };
+};
 
 const calculateCellPosition = (actualPosition, cellSize) => {
   const { x, y } = actualPosition;
@@ -15,7 +16,7 @@ const calculateCellPosition = (actualPosition, cellSize) => {
   const col = Math.floor(x / cellSize.width);
 
   return { row, col };
-}
+};
 
 const topNeighbour = (point) => {
   return { row: Math.max(0, point.row - 1), col: point.col };
@@ -30,19 +31,22 @@ const leftNeighbour = (point) => {
 };
 
 const rightNeighbour = (point, grid) => {
-  return { row: point.row, col: Math.min(grid[point.row].length - 1, point.col + 1) };
-}
+  return {
+    row: point.row,
+    col: Math.min(grid[point.row].length - 1, point.col + 1),
+  };
+};
 
 const neighbourByDirection = (direction) => {
   const neighbours = {
     1: topNeighbour,
     2: rightNeighbour,
     3: bottomNeighbour,
-    4: leftNeighbour
-  }
+    4: leftNeighbour,
+  };
 
   return neighbours[direction];
-}
+};
 
 const findAllNeighbours = (point, grid) => {
   const neighbours = [];
@@ -55,7 +59,7 @@ const findAllNeighbours = (point, grid) => {
   neighbours.push(top, bottom, left, right);
 
   return neighbours;
-}
+};
 
 const findEmptyNeighbours = (point, grid) => {
   const neighbours = findAllNeighbours(point, grid);
@@ -68,24 +72,27 @@ const findEmptyNeighbours = (point, grid) => {
 };
 
 const initPath = (grid, source) => {
-  const initializedPath = grid.map(row => row.map(() => (
-    { distance: Infinity, previousCell: undefined }
-  )));
+  const initializedPath = grid.map((row) =>
+    row.map(() => ({ distance: Infinity, previousCell: undefined })),
+  );
 
   initializedPath[source.row][source.col].distance = 0;
 
   return initializedPath;
-}
+};
 
 const calculateFindingState = (pathFindingState, grid, destination) => {
   const { cellsToVisit, path } = pathFindingState;
   const currentCell = cellsToVisit.shift();
 
-  if (isEqual(currentCell, destination)) { return pathFindingState; }
+  if (isEqual(currentCell, destination)) {
+    return pathFindingState;
+  }
 
   const distanceBtwCells = 1;
   const neighbours = findEmptyNeighbours(currentCell, grid);
-  const distanceFromSrc = path[currentCell.row][currentCell.col].distance + distanceBtwCells;
+  const distanceFromSrc =
+    path[currentCell.row][currentCell.col].distance + distanceBtwCells;
 
   for (const neighbour of neighbours) {
     if (path[neighbour.row][neighbour.col].distance > distanceFromSrc) {
@@ -97,14 +104,12 @@ const calculateFindingState = (pathFindingState, grid, destination) => {
   }
 
   return pathFindingState;
-}
-
+};
 
 const shortestPath = (grid, source, destination) => {
   const cellsToVisit = [];
   const shortestPath = [];
   const path = initPath(grid, source);
-
 
   cellsToVisit.push(source);
   const findingState = { path, cellsToVisit };
@@ -120,7 +125,7 @@ const shortestPath = (grid, source, destination) => {
   }
 
   return shortestPath;
-}
+};
 
 module.exports = {
   calculateActualPosition,
@@ -129,5 +134,4 @@ module.exports = {
   neighbourByDirection,
   calculateFindingState,
   shortestPath,
-}
-
+};
